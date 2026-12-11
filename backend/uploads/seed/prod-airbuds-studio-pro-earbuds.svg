@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <circle cx="660" cy="110" r="140" fill="#a855f7" fill-opacity="0.08"/>
+  <circle cx="140" cy="490" r="170" fill="#a855f7" fill-opacity="0.08"/>
+  <rect x="230" y="130" width="340" height="240" rx="28" fill="#ffffff" fill-opacity="0.08" stroke="#a855f7" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="275" y="168" width="250" height="164" rx="18" fill="#a855f7" fill-opacity="0.18"/>
+  <circle cx="400" cy="250" r="54" fill="#a855f7" fill-opacity="0.9"/>
+  <path d="M380 250 L396 266 L424 234" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="48" width="180" height="34" rx="17" fill="#a855f7" fill-opacity="0.22"/>
+  <text x="154" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="1">FEATURED</text>
+  <text x="400" y="452" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#ffffff">AirBuds Studio Pro Earbuds</text>
+  <text x="400" y="492" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">Audio &amp; Wearables • $139.00</text>
+</svg>

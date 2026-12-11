@@ -1,0 +1,14 @@
+{
+  "name": "novamart-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack E-commerce web application (University Project)",
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "prisma:migrate": "npm --prefix backend run prisma:migrate"
+  }
+}
