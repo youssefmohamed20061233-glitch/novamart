@@ -86,9 +86,9 @@ const getAllOrders = asyncHandler(async (req, res) => {
   if (search && String(search).trim()) {
     const q = String(search).trim();
     where.OR = [
-      { orderNumber: { contains: q } },
-      { shippingName: { contains: q } },
-      { user: { email: { contains: q } } },
+      { orderNumber: { contains: q, mode: 'insensitive' } },
+      { shippingName: { contains: q, mode: 'insensitive' } },
+      { user: { email: { contains: q, mode: 'insensitive' } } },
     ];
   }
 

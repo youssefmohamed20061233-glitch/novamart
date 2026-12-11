@@ -22,9 +22,26 @@ app.use(
   })
 );
 
+const allowedOrigins = env.frontendUrl
+  .split(',')
+  .map((s) => s.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+if (env.nodeEnv !== 'production' && !allowedOrigins.includes('http://localhost:5173')) {
+  allowedOrigins.push('http://localhost:5173');
+}
+
 app.use(
   cors({
-    origin: env.clientUrl.split(',').map((s) => s.trim()),
+    origin(origin, callback) {
+      // Allow requests with no Origin header (health checks, server-to-server, curl)
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked origin: ${origin}`));
+    },
     credentials: true,
   })
 );

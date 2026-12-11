@@ -1,8 +1,22 @@
 import axios from 'axios';
 
 export const TOKEN_STORAGE_KEY = 'novamart_token';
-export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
-export const ASSET_BASE_URL = import.meta.env.VITE_ASSET_URL || '';
+
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+
+// Supports VITE_API_URL as either an origin (https://my-backend.onrender.com)
+// or full /api URL, while falling back to the Vite dev proxy ('/api') locally.
+export const API_BASE_URL = rawApiUrl
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl
+    : `${rawApiUrl}/api`
+  : '/api';
+
+export const ASSET_BASE_URL = rawApiUrl
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl.slice(0, -4)
+    : rawApiUrl
+  : '';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -52,7 +66,8 @@ export function resolveAssetUrl(pathOrUrl) {
   if (/^https?:\/\//i.test(pathOrUrl) || pathOrUrl.startsWith('data:') || pathOrUrl.startsWith('blob:')) {
     return pathOrUrl;
   }
-  return `${ASSET_BASE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+  const normalizedPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return ASSET_BASE_URL ? `${ASSET_BASE_URL}${normalizedPath}` : normalizedPath;
 }
 
 export default api;

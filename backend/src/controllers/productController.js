@@ -39,8 +39,8 @@ const getProducts = asyncHandler(async (req, res) => {
   if (search && String(search).trim()) {
     const q = String(search).trim();
     where.OR = [
-      { name: { contains: q } },
-      { description: { contains: q } },
+      { name: { contains: q, mode: 'insensitive' } },
+      { description: { contains: q, mode: 'insensitive' } },
     ];
   }
 

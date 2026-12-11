@@ -1,14 +1,14 @@
 # NovaMart — Full-Stack E-Commerce Web Application
 
-A complete, university-grade full-stack E-commerce web application built with **React + Vite + Tailwind CSS**, **Node.js + Express**, and **SQLite via Prisma ORM**, featuring JWT authentication, role-based access control (`CUSTOMER` vs `ADMIN`), persistent user shopping carts, simulated checkout, order tracking, product reviews, and an admin management panel with image uploads.
+A complete, university-grade full-stack E-commerce web application built with **React + Vite + Tailwind CSS**, **Node.js + Express**, and **PostgreSQL via Prisma ORM**, featuring JWT authentication, role-based access control (`CUSTOMER` vs `ADMIN`), persistent user shopping carts, simulated checkout, order tracking, product reviews, and an admin management panel with image uploads.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, Tailwind CSS, React Router
-- **Backend:** Node.js, Express, Zod validation, Multer (image upload)
-- **Database:** SQLite with Prisma ORM
+- **Frontend:** React, Vite, Tailwind CSS, React Router (deployable to **Vercel**)
+- **Backend:** Node.js, Express, Zod validation, Multer (image upload) (deployable to **Render**)
+- **Database:** PostgreSQL with Prisma ORM
 - **Auth & Security:** JWT (`jsonwebtoken`), `bcryptjs`, `helmet`, `cors`
 
 ---
@@ -44,13 +44,15 @@ E-commerce/
 
 ### 1. Prerequisites
 - Node.js 18+ (tested with Node 24) and npm
+- PostgreSQL 14+ database (local instance, Docker, or cloud PostgreSQL such as Render / Neon / Supabase)
 
 ### 2. Backend Setup
 ```bash
 cd backend
-cp .env.example .env
+cp .env.example .env   # On Windows PowerShell: Copy-Item .env.example .env
+# Edit backend/.env and set DATABASE_URL to your PostgreSQL connection string
 npm install
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 npm run seed
 npm run dev
 ```
@@ -65,10 +67,11 @@ npm run seed
 ```bash
 cd frontend
 cp .env.example .env   # On Windows PowerShell: Copy-Item .env.example .env
+# For local development, leave VITE_API_URL blank in frontend/.env so Vite proxies /api and /uploads to localhost:5000
 npm install
 npm run dev
 ```
-The frontend runs at `http://localhost:5173` (with `/api` and `/uploads` proxied to `http://localhost:5000` in Vite dev mode, or configured via `VITE_API_URL` and `VITE_ASSET_URL`).
+The frontend runs at `http://localhost:5173` (with `/api` and `/uploads` proxied to `http://localhost:5000` in Vite dev mode; set `VITE_API_URL` in production).
 
 To create a production build:
 ```bash
@@ -83,6 +86,42 @@ npm run preview
 ### 5. Default Seed Accounts
 - **Admin:** `admin@novamart.com` / `Admin123!`
 - **Customer:** `customer@novamart.com` / `Customer123!`
+
+---
+
+## Deployment (Backend on Render + Frontend on Vercel)
+
+### 1. Database (PostgreSQL on Render)
+1. In the Render dashboard, create a new **PostgreSQL** instance.
+2. Copy the **Internal Database URL** (for Render Web Service) or **External Database URL** (if seeding from your local machine).
+
+### 2. Backend on Render (Web Service)
+1. Create a new **Web Service** connected to this repository.
+2. Configure the service settings:
+   - **Root Directory:** `backend`
+   - **Build Command:** `npm install && npm run build` *(runs `prisma generate && prisma migrate deploy`)*
+   - **Start Command:** `npm start` *(runs `node src/server.js`)*
+3. Add **Environment Variables** in Render:
+   - `NODE_ENV` = `production`
+   - `DATABASE_URL` = `<your-render-postgres-internal-url>`
+   - `JWT_SECRET` = `<long-random-secret-string>`
+   - `JWT_EXPIRES_IN` = `7d`
+   - `FRONTEND_URL` = `https://<your-app>.vercel.app` *(exact Vercel origin, comma-separated if multiple)*
+   - `SHIPPING_FEE` = `9.99`
+   - `FREE_SHIPPING_THRESHOLD` = `100`
+4. After the first successful deploy, seed the PostgreSQL database once using Render's **Shell** (`npm run seed`) or locally by temporarily setting `DATABASE_URL` to the External Database URL and running `npm run seed`.
+5. **Seeded images:** All seeded category/product SVG assets in `backend/uploads/seed/` are tracked in Git and served statically at `/uploads/seed/...`. *(Note: Render's free filesystem is ephemeral for new runtime uploads; for persistent user uploads in production, attach a Render Persistent Disk mounted at `backend/uploads` or switch Multer to S3/Cloudinary.)*
+
+### 3. Frontend on Vercel
+1. Import the same repository in **Vercel**.
+2. Configure Project Settings:
+   - **Root Directory:** `frontend`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Add **Environment Variables** in Vercel:
+   - `VITE_API_URL` = `https://<your-render-backend>.onrender.com` *(origin without trailing slash)*
+4. Deploy. `frontend/vercel.json` rewrites all routes (`/(.*)`) to `/index.html` so refreshing nested React Router URLs (like `/products` or `/admin/orders`) works without 404s.
 
 ---
 
