@@ -3,10 +3,24 @@ const path = require('path');
 const multer = require('multer');
 const ApiError = require('../utils/ApiError');
 
-const uploadsRoot = path.resolve(__dirname, '../../uploads');
-if (!fs.existsSync(uploadsRoot)) {
-  fs.mkdirSync(uploadsRoot, { recursive: true });
+// Writable upload directory. Local development and Render use backend/uploads;
+// on read-only serverless filesystems (Vercel) fall back to the temp directory.
+function resolveUploadsRoot() {
+  const preferred = path.resolve(__dirname, '../../uploads');
+  try {
+    if (!fs.existsSync(preferred)) {
+      fs.mkdirSync(preferred, { recursive: true });
+    }
+    fs.accessSync(preferred, fs.constants.W_OK);
+    return preferred;
+  } catch {
+    const fallback = path.join(require('os').tmpdir(), 'novamart-uploads');
+    fs.mkdirSync(fallback, { recursive: true });
+    return fallback;
+  }
 }
+
+const uploadsRoot = resolveUploadsRoot();
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
