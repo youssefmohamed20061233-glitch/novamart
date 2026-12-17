@@ -4,11 +4,16 @@
   "private": true,
   "description": "Full-stack E-commerce web application (University Project)",
   "scripts": {
-    "install:backend": "npm --prefix backend install",
-    "install:frontend": "npm --prefix frontend install",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
     "seed": "npm --prefix backend run seed",
-    "prisma:migrate": "npm --prefix backend run prisma:migrate"
+    "prisma:migrate": "npm --prefix backend run prisma:migrate",
+    "prisma:deploy": "npm --prefix backend exec prisma migrate deploy",
+    "start:backend": "npm --prefix backend start"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

@@ -18,7 +18,7 @@
   <circle cx="400" cy="250" r="54" fill="#34d399" fill-opacity="0.9"/>
   <path d="M380 250 L396 266 L424 234" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="64" y="48" width="180" height="34" rx="17" fill="#34d399" fill-opacity="0.22"/>
-  <text x="154" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="1">HOME &amp; WORKSPACE</text>
-  <text x="400" y="452" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#ffffff">NordicDesk Wool Felt Des…</text>
-  <text x="400" y="492" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">Home &amp; Workspace • $34.00</text>
+  <text x="154" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="1">مكتب ومنزل</text>
+  <text x="400" y="452" text-anchor="middle" direction="rtl" font-family="system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif" font-size="30" font-weight="700" fill="#ffffff">مفرش نورديك ديسك</text>
+  <text x="400" y="492" text-anchor="middle" direction="rtl" font-family="system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">مكتب ومنزل • 890 ج.م</text>
 </svg>

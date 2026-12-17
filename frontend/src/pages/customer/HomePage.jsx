@@ -4,6 +4,8 @@ import { ArrowRight, Truck, ShieldCheck, CreditCard, Sparkles } from 'lucide-rea
 import api, { resolveAssetUrl } from '../../services/api';
 import ProductCard from '../../components/product/ProductCard';
 import Spinner from '../../components/common/Spinner';
+import EmptyState from '../../components/common/EmptyState';
+import { PackageSearch } from 'lucide-react';
 
 export default function HomePage() {
   const [categories, setCategories] = useState([]);
@@ -79,8 +81,8 @@ export default function HomePage() {
               <Truck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900">Free Shipping Over $100</p>
-              <p className="text-xs text-slate-500">Flat $9.99 delivery on smaller orders</p>
+              <p className="text-sm font-semibold text-slate-900">Free Shipping Over EGP 5,000</p>
+              <p className="text-xs text-slate-500">Flat EGP 60 delivery on smaller orders</p>
             </div>
           </div>
           <div className="flex items-center gap-3.5">
@@ -113,6 +115,14 @@ export default function HomePage() {
           <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm text-rose-700">
             {error}
           </div>
+        </div>
+      ) : categories.length === 0 && featuredProducts.length === 0 ? (
+        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+          <EmptyState
+            icon={PackageSearch}
+            title="The catalog is empty"
+            description="No products have been added yet. Run the database seed (npm run seed) or add products from the admin panel, then reload this page."
+          />
         </div>
       ) : (
         <>

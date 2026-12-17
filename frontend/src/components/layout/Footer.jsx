@@ -40,7 +40,7 @@ export default function Footer() {
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">Store Perks</h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-500">
-              <li>Free shipping over $100</li>
+              <li>Free shipping over EGP 5,000</li>
               <li>Cash on Delivery & Card options</li>
               <li>Verified customer reviews</li>
             </ul>

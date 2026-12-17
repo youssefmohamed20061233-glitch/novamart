@@ -1,0 +1,37 @@
+# Render Blueprint for the NovaMart API (backend only).
+# The frontend is deployed to Vercel from ./frontend (see README).
+#
+# Usage: in Render, choose "New +" -> "Blueprint", point it at this repository,
+# then fill in the values marked sync: false in the dashboard.
+services:
+  - type: web
+    name: novamart-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: novamart-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        sync: false
+      - key: SHIPPING_FEE
+        value: 9.99
+      - key: FREE_SHIPPING_THRESHOLD
+        value: 100
+
+databases:
+  - name: novamart-db
+    databaseName: novamart
+    user: novamart
+    plan: free
