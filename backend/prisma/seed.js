@@ -24,6 +24,7 @@ function escapeXml(str) {
 
 function createSvgImage(filename, { title, subtitle, bg1, bg2, accent, badge }) {
   ensureDir(SEED_ASSETS_DIR);
+
   const safeTitle = escapeXml(title);
   const safeSubtitle = escapeXml(subtitle);
   const safeBadge = escapeXml(badge);
@@ -49,8 +50,8 @@ function createSvgImage(filename, { title, subtitle, bg1, bg2, accent, badge }) 
   <path d="M380 250 L396 266 L424 234" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="64" y="48" width="180" height="34" rx="17" fill="${accent}" fill-opacity="0.22"/>
   <text x="154" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="1">${safeBadge}</text>
-  <text x="400" y="452" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#ffffff">${safeTitle}</text>
-  <text x="400" y="492" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">${safeSubtitle}</text>
+  <text x="400" y="452" text-anchor="middle" direction="rtl" font-family="system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif" font-size="30" font-weight="700" fill="#ffffff">${safeTitle}</text>
+  <text x="400" y="492" text-anchor="middle" direction="rtl" font-family="system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif" font-size="17" font-weight="500" fill="#cbd5e1">${safeSubtitle}</text>
 </svg>`;
 
   fs.writeFileSync(path.join(SEED_ASSETS_DIR, filename), svg, 'utf8');
@@ -59,294 +60,318 @@ function createSvgImage(filename, { title, subtitle, bg1, bg2, accent, badge }) 
 
 const CATEGORIES = [
   {
-    name: 'Electronics',
+    name: 'إلكترونيات',
     slug: 'electronics',
-    description: 'High-performance laptops, monitors, tablets, and everyday computing essentials.',
+    description: 'لابتوبات وشاشات وتابلت وكاميرات ويب — كل احتياجات الكمبيوتر والدراسة.',
     palette: { bg1: '#0f172a', bg2: '#1e293b', accent: '#38bdf8' },
   },
   {
-    name: 'Audio & Wearables',
+    name: 'صوتيات وساعات',
     slug: 'audio-wearables',
-    description: 'Studio headphones, wireless earbuds, smartwatches, and portable speakers.',
+    description: 'هيدفون وإيربودز وسماعات بلوتوث وساعات ذكية للاستخدام اليومي.',
     palette: { bg1: '#1e1b4b', bg2: '#312e81', accent: '#a855f7' },
   },
   {
-    name: 'Home & Workspace',
+    name: 'مكتب ومنزل',
     slug: 'home-workspace',
-    description: 'Ergonomic desk gear, smart lighting, mechanical keyboards, and modern home tools.',
+    description: 'كيبورد وماوس وإضاءة مكتب ومستلزمات تخلي مكان شغلك مرتاح.',
     palette: { bg1: '#064e3b', bg2: '#0f766e', accent: '#34d399' },
   },
   {
-    name: 'Fashion & Bags',
+    name: 'شنط وأزياء',
     slug: 'fashion-bags',
-    description: 'Minimalist backpacks, commuter sleeves, jackets, and everyday carry apparel.',
+    description: 'شنط ظهر وكروس وهوديز وكفرات لابتوب بستايل بسيط وعملي.',
     palette: { bg1: '#3f1d2b', bg2: '#701a3c', accent: '#fb7185' },
   },
   {
-    name: 'Accessories',
+    name: 'إكسسوارات وشواحن',
     slug: 'accessories',
-    description: 'USB-C hubs, fast GaN chargers, MagSafe stands, and protective cases.',
+    description: 'شواحن سريعة ووصلات USB-C ودوكات وستاندات شحن لاسلكي.',
     palette: { bg1: '#27272a', bg2: '#3f3f46', accent: '#f59e0b' },
   },
   {
-    name: 'Fitness & Lifestyle',
+    name: 'رياضة وعناية',
     slug: 'fitness-lifestyle',
-    description: 'Insulated bottles, recovery tools, yoga mats, and smart hydration gear.',
+    description: 'زمزميات وسجادات يوغا وأجهزة مساج ومعدات رياضية للبيت.',
     palette: { bg1: '#172554', bg2: '#1d4ed8', accent: '#60a5fa' },
   },
 ];
 
 const PRODUCTS = [
-  // Electronics (4)
+  // إلكترونيات (4)
   {
-    name: 'AeroBook Pro 14" Laptop',
+    name: 'لابتوب إيروبوك برو 14 بوصة',
+    short: 'إيروبوك برو 14',
     slug: 'aerobook-pro-14-laptop',
     categorySlug: 'electronics',
-    price: 1199.0,
-    stock: 14,
+    price: 42999,
+    stock: 12,
     featured: true,
     description:
-      'Ultra-thin 14-inch laptop with crisp 2.8K display, 16GB unified memory, 512GB NVMe SSD, and 15-hour all-day battery life built for students and creators.',
+      'لابتوب خفيف بشاشة 2.8K مقاس 14 بوصة، رام 16 جيجا، هارد SSD 512 جيجا، وبطارية تكفي 15 ساعة — مناسب للمذاكرة والتصميم والشغل اليومي.',
   },
   {
-    name: 'ViewCore 27" 4K IPS Monitor',
+    name: 'شاشة فيوكور 27 بوصة 4K',
+    short: 'شاشة فيوكور 27"',
     slug: 'viewcore-27-4k-ips-monitor',
     categorySlug: 'electronics',
-    price: 389.99,
-    stock: 18,
+    price: 14500,
+    stock: 16,
     featured: true,
     description:
-      'Frameless 27-inch 4K UHD IPS display with 99% sRGB coverage, USB-C 65W power delivery, and height-adjustable ergonomic stand.',
+      'شاشة 27 بوصة بدقة 4K وتغطية ألوان 99% sRGB، بتدعم توصيل USB-C بقدرة 65 واط، وستاند قابل للتعديل في الارتفاع.',
   },
   {
-    name: 'SlatePad 11" Creator Tablet',
+    name: 'تابلت سليتباد 11 بوصة',
+    short: 'تابلت سليتباد 11',
     slug: 'slatepad-11-creator-tablet',
     categorySlug: 'electronics',
-    price: 499.0,
-    stock: 22,
-    featured: false,
-    description:
-      'Lightweight aluminum tablet featuring a 120Hz laminated display, quad stereo speakers, and low-latency stylus support for note-taking and sketching.',
-  },
-  {
-    name: 'PixelCam 4K Streaming Webcam',
-    slug: 'pixelcam-4k-streaming-webcam',
-    categorySlug: 'electronics',
-    price: 119.5,
-    stock: 30,
-    featured: false,
-    description:
-      'True 4K autofocus webcam with dual noise-cancelling microphones, low-light HDR correction, and built-in privacy shutter.',
-  },
-
-  // Audio & Wearables (4)
-  {
-    name: 'PulseANC Wireless Headphones',
-    slug: 'pulseanc-wireless-headphones',
-    categorySlug: 'audio-wearables',
-    price: 229.0,
-    stock: 25,
-    featured: true,
-    description:
-      'Over-ear hybrid active noise-cancelling headphones delivering 40 hours of playback, multipoint Bluetooth 5.3, and memory-foam ear cushions.',
-  },
-  {
-    name: 'AirBuds Studio Pro Earbuds',
-    slug: 'airbuds-studio-pro-earbuds',
-    categorySlug: 'audio-wearables',
-    price: 139.0,
-    stock: 35,
-    featured: true,
-    description:
-      'Compact true wireless earbuds with adaptive transparency mode, spatial audio support, IPX5 sweat resistance, and wireless charging case.',
-  },
-  {
-    name: 'ChronoFit S3 Smartwatch',
-    slug: 'chronofit-s3-smartwatch',
-    categorySlug: 'audio-wearables',
-    price: 189.99,
-    stock: 19,
-    featured: false,
-    description:
-      'AMOLED fitness and lifestyle smartwatch with GPS tracking, heart-rate & sleep insights, 10-day battery life, and interchangeable straps.',
-  },
-  {
-    name: 'EchoMini Portable Bluetooth Speaker',
-    slug: 'echomini-portable-bluetooth-speaker',
-    categorySlug: 'audio-wearables',
-    price: 69.99,
-    stock: 42,
-    featured: false,
-    description:
-      'Waterproof IP67 portable speaker with 360-degree punchy bass, built-in carry loop, and 16 hours of continuous wireless playtime.',
-  },
-
-  // Home & Workspace (4)
-  {
-    name: 'KeyCraft K75 Mechanical Keyboard',
-    slug: 'keycraft-k75-mechanical-keyboard',
-    categorySlug: 'home-workspace',
-    price: 129.0,
-    stock: 26,
-    featured: true,
-    description:
-      'Compact 75% gasket-mounted wireless mechanical keyboard with hot-swappable tactile switches, PBT keycaps, and subtle white backlighting.',
-  },
-  {
-    name: 'GlidePro Ergonomic Vertical Mouse',
-    slug: 'glidepro-ergonomic-vertical-mouse',
-    categorySlug: 'home-workspace',
-    price: 54.99,
-    stock: 34,
-    featured: false,
-    description:
-      'Sculpted wireless mouse engineered to reduce wrist strain, featuring quiet clicks, 4000 DPI precision sensor, and USB-C fast recharge.',
-  },
-  {
-    name: 'LuminaBar Monitor Light Bar',
-    slug: 'luminabar-monitor-light-bar',
-    categorySlug: 'home-workspace',
-    price: 49.5,
-    stock: 28,
-    featured: false,
-    description:
-      'Asymmetric glare-free LED desk lamp that mounts directly on top of your monitor with stepless dimming and warm-to-cool color temperature.',
-  },
-  {
-    name: 'NordicDesk Wool Felt Desk Mat',
-    slug: 'nordicdesk-wool-felt-desk-mat',
-    categorySlug: 'home-workspace',
-    price: 34.0,
-    stock: 50,
-    featured: false,
-    description:
-      'Extra-large 90x40cm merino wool felt desk pad that protects your desk surface, dampens keyboard acoustics, and organizes your workspace.',
-  },
-
-  // Fashion & Bags (4)
-  {
-    name: 'MetroPack 22L Tech Backpack',
-    slug: 'metropack-22l-tech-backpack',
-    categorySlug: 'fashion-bags',
-    price: 94.0,
-    stock: 21,
-    featured: true,
-    description:
-      'Water-resistant commuter backpack with suspended 16-inch laptop compartment, hidden passport pocket, and breathable padded mesh back.',
-  },
-  {
-    name: 'Vanguard Minimalist Laptop Sleeve',
-    slug: 'vanguard-minimalist-laptop-sleeve',
-    categorySlug: 'fashion-bags',
-    price: 39.99,
-    stock: 40,
-    featured: false,
-    description:
-      'Slim microfiber-lined protective sleeve with magnetic closure and front accessory pocket for chargers, cables, and notebooks.',
-  },
-  {
-    name: 'Everyday Heavyweight Cotton Hoodie',
-    slug: 'everyday-heavyweight-cotton-hoodie',
-    categorySlug: 'fashion-bags',
-    price: 68.0,
-    stock: 32,
-    featured: false,
-    description:
-      'Relaxed-fit 420gsm organic combed cotton hoodie with double-lined hood, ribbed cuffs, and pre-shrunk soft brushed fleece interior.',
-  },
-  {
-    name: 'Nomad Crossbody Sling Bag',
-    slug: 'nomad-crossbody-sling-bag',
-    categorySlug: 'fashion-bags',
-    price: 52.0,
-    stock: 27,
-    featured: false,
-    description:
-      'Compact 4L everyday carry sling with quick-release magnetic buckle, weatherproof zippers, and internal organizer slots.',
-  },
-
-  // Accessories (4)
-  {
-    name: 'VoltGaN 100W 4-Port Fast Charger',
-    slug: 'voltgan-100w-4-port-fast-charger',
-    categorySlug: 'accessories',
-    price: 59.99,
-    stock: 45,
-    featured: true,
-    description:
-      'Compact GaN wall charger with 3 USB-C PD ports and 1 USB-A port capable of fast-charging a laptop, tablet, and phone simultaneously.',
-  },
-  {
-    name: 'OmniHub 8-in-1 USB-C Dock',
-    slug: 'omnihub-8-in-1-usb-c-dock',
-    categorySlug: 'accessories',
-    price: 64.5,
-    stock: 29,
-    featured: false,
-    description:
-      'CNC aluminum USB-C hub featuring 4K 60Hz HDMI, Gigabit Ethernet, SD/microSD card readers, 100W PD pass-through, and dual USB 3.2 ports.',
-  },
-  {
-    name: 'MagStand 3-in-1 Wireless Charger',
-    slug: 'magstand-3-in-1-wireless-charger',
-    categorySlug: 'accessories',
-    price: 79.0,
-    stock: 16,
-    featured: false,
-    description:
-      'Weighted aluminum magnetic charging stand that powers your phone, wireless earbuds, and smartwatch on a single neat cable.',
-  },
-  {
-    name: 'FlexBraided USB-C Cable 2-Pack',
-    slug: 'flexbraided-usb-c-cable-2-pack',
-    categorySlug: 'accessories',
-    price: 22.99,
-    stock: 60,
-    featured: false,
-    description:
-      '2-meter 100W nylon-braided USB-C to USB-C cables tested for 25,000+ bends with integrated silicone cable ties.',
-  },
-
-  // Fitness & Lifestyle (4)
-  {
-    name: 'HydroPeak Insulated Bottle 32oz',
-    slug: 'hydropeak-insulated-bottle-32oz',
-    categorySlug: 'fitness-lifestyle',
-    price: 32.5,
-    stock: 48,
-    featured: true,
-    description:
-      'Double-wall vacuum-insulated 18/8 stainless steel water bottle keeping drinks ice-cold for 24 hours or piping hot for 12 hours.',
-  },
-  {
-    name: 'ThermoPulse Mini Massage Gun',
-    slug: 'thermopulse-mini-massage-gun',
-    categorySlug: 'fitness-lifestyle',
-    price: 89.0,
-    stock: 15,
-    featured: false,
-    description:
-      'Whisper-quiet percussion muscle recovery massager with 4 speed settings, 4 interchangeable heads, and travel pouch.',
-  },
-  {
-    name: 'BalanceFlow Cork & Rubber Yoga Mat',
-    slug: 'balanceflow-cork-rubber-yoga-mat',
-    categorySlug: 'fitness-lifestyle',
-    price: 64.0,
+    price: 18750,
     stock: 20,
     featured: false,
     description:
-      'Eco-friendly 5mm natural tree-rubber and antimicrobial cork mat offering superior non-slip grip for studio or home workouts.',
+      'تابلت ألومنيوم خفيف بشاشة 120 هرتز وأربع سماعات ستيريو، وبيشتغل مع قلم بتأخير منخفض للرسم وتدوين الملاحظات.',
   },
   {
-    name: 'BrewGo Portable Espresso Maker',
-    slug: 'brewgo-portable-espresso-maker',
-    categorySlug: 'fitness-lifestyle',
-    price: 74.99,
-    stock: 4, // Intentionally low stock to showcase low-stock admin alerts!
+    name: 'كاميرا ويب بيكسل كام 4K',
+    short: 'كاميرا بيكسل كام',
+    slug: 'pixelcam-4k-streaming-webcam',
+    categorySlug: 'electronics',
+    price: 3250,
+    stock: 30,
     featured: false,
     description:
-      'USB-C rechargeable travel espresso brewer compatible with ground coffee and capsules for rich crema anywhere.',
+      'كاميرا 4K بتركيز تلقائي ومايك مزدوج لعزل الضوضاء، وتصحيح إضاءة منخفضة، وغطاء خصوصية مدمج.',
+  },
+
+  // صوتيات وساعات (4)
+  {
+    name: 'هيدفون بلس ANC لاسلكي',
+    short: 'هيدفون بلس ANC',
+    slug: 'pulseanc-wireless-headphones',
+    categorySlug: 'audio-wearables',
+    price: 6800,
+    stock: 24,
+    featured: true,
+    description:
+      'هيدفون فوق الأذن بخاصية إلغاء ضوضاء هجينة، بطارية 40 ساعة، بلوتوث 5.3 بوصلتين في نفس الوقت، ووسادات إسفنج مريحة.',
+  },
+  {
+    name: 'إيربودز ستوديو برو',
+    short: 'إيربودز ستوديو برو',
+    slug: 'airbuds-studio-pro-earbuds',
+    categorySlug: 'audio-wearables',
+    price: 4200,
+    stock: 35,
+    featured: true,
+    description:
+      'إيربودز لاسلكية بوضع شفافية تكيفي وصوت مكاني، ومقاومة للعرق IPX5، وعلبة شحن لاسلكي.',
+  },
+  {
+    name: 'ساعة كرونوفيت S3 الذكية',
+    short: 'ساعة كرونوفيت S3',
+    slug: 'chronofit-s3-smartwatch',
+    categorySlug: 'audio-wearables',
+    price: 5400,
+    stock: 18,
+    featured: false,
+    description:
+      'ساعة ذكية بشاشة AMOLED وتتبع GPS ونبضات القلب وتحليل النوم، بطارية تدوم 10 أيام وأحزمة قابلة للتغيير.',
+  },
+  {
+    name: 'سبيكر إيكو ميني بلوتوث',
+    short: 'سبيكر إيكو ميني',
+    slug: 'echomini-portable-bluetooth-speaker',
+    categorySlug: 'audio-wearables',
+    price: 1950,
+    stock: 42,
+    featured: false,
+    description:
+      'سبيكر محمول مقاوم للماء IP67 بصوت 360 درجة وباس قوي، وحلقة حمل مدمجة، وبطارية 16 ساعة تشغيل متواصل.',
+  },
+
+  // مكتب ومنزل (4)
+  {
+    name: 'كيبورد ميكانيكال كي كرافت K75',
+    short: 'كيبورد كي كرافت K75',
+    slug: 'keycraft-k75-mechanical-keyboard',
+    categorySlug: 'home-workspace',
+    price: 3600,
+    stock: 26,
+    featured: true,
+    description:
+      'كيبورد ميكانيكال لاسلكي بحجم 75% وتبديل سويتشات ساخن، كابات PBT، وإضاءة خلفية بيضاء هادية.',
+  },
+  {
+    name: 'ماوس جلايد برو العمودي',
+    short: 'ماوس جلايد برو',
+    slug: 'glidepro-ergonomic-vertical-mouse',
+    categorySlug: 'home-workspace',
+    price: 1450,
+    stock: 34,
+    featured: false,
+    description:
+      'ماوس لاسلكي بتصميم عمودي مريح للرسغ، كليكات هادية، حساس دقة 4000 DPI، وشحن سريع USB-C.',
+  },
+  {
+    name: 'لمبة مونيتور لومينا بار',
+    short: 'لمبة لومينا بار',
+    slug: 'luminabar-monitor-light-bar',
+    categorySlug: 'home-workspace',
+    price: 1290,
+    stock: 28,
+    featured: false,
+    description:
+      'لمبة LED بتتركب فوق الشاشة بدون وهج، بتعتيم متدرج ودرجة حرارة لون من الدافي للبارد.',
+  },
+  {
+    name: 'مفرش مكتب صوف نورديك ديسك',
+    short: 'مفرش نورديك ديسك',
+    slug: 'nordicdesk-wool-felt-desk-mat',
+    categorySlug: 'home-workspace',
+    price: 890,
+    stock: 50,
+    featured: false,
+    description:
+      'مفرش مكتب 90×40 سم من الصوف الطبيعي بيحمي سطح المكتب ويهدي صوت الكيبورد وينظم مكان الشغل.',
+  },
+
+  // شنط وأزياء (4)
+  {
+    name: 'شنطة ظهر ميتروباك 22 لتر',
+    short: 'شنطة ميتروباك 22',
+    slug: 'metropack-22l-tech-backpack',
+    categorySlug: 'fashion-bags',
+    price: 2750,
+    stock: 21,
+    featured: true,
+    description:
+      'شنطة ظهر مقاومة للماء بجيب مبطن للابتوب 16 بوصة، جيب مخفي للمستندات، وظهر شبكي مبطن مريح.',
+  },
+  {
+    name: 'كفر لابتوب فانجارد',
+    short: 'كفر فانجارد',
+    slug: 'vanguard-minimalist-laptop-sleeve',
+    categorySlug: 'fashion-bags',
+    price: 950,
+    stock: 40,
+    featured: false,
+    description:
+      'كفر حماية رفيع من المايكروفايبر بقفل مغناطيسي وجيب أمامي للشواحن والكابلات والدفاتر.',
+  },
+  {
+    name: 'هودي قطن ثقيل إيفري داي',
+    short: 'هودي إيفري داي',
+    slug: 'everyday-heavyweight-cotton-hoodie',
+    categorySlug: 'fashion-bags',
+    price: 1650,
+    stock: 32,
+    featured: false,
+    description:
+      'هودي قطن 420 جرام بقصة مريحة، كابوشة مبطنة، وأساور مضلعة، وفرو داخلي ناعم مش بيكلكع.',
+  },
+  {
+    name: 'شنطة كروس نوماد',
+    short: 'شنطة نوماد كروس',
+    slug: 'nomad-crossbody-sling-bag',
+    categorySlug: 'fashion-bags',
+    price: 1150,
+    stock: 27,
+    featured: false,
+    description:
+      'شنطة كروس 4 لتر للاستخدام اليومي بقفل مغناطيسي سريع، سوستات مقاومة للماء، وجيوب تنظيم داخلية.',
+  },
+
+  // إكسسوارات وشواحن (4)
+  {
+    name: 'شاحن فولت جان 100 واط 4 منافذ',
+    short: 'شاحن فولت جان 100W',
+    slug: 'voltgan-100w-4-port-fast-charger',
+    categorySlug: 'accessories',
+    price: 1750,
+    stock: 45,
+    featured: true,
+    description:
+      'شاحن حائط GaN صغير بثلاث منافذ USB-C PD ومنفذ USB-A، بيشحن لابتوب وتابلت وموبايل في نفس الوقت.',
+  },
+  {
+    name: 'دوك أومني هب 8 في 1 USB-C',
+    short: 'دوك أومني هب',
+    slug: 'omnihub-8-in-1-usb-c-dock',
+    categorySlug: 'accessories',
+    price: 1890,
+    stock: 29,
+    featured: false,
+    description:
+      'دوك ألومنيوم بمنفذ HDMI بدقة 4K 60 هرتز، إيثرنت جيجابت، قارئ كروت SD، وتمرير شحن 100 واط.',
+  },
+  {
+    name: 'ستاند شحن ماج ستاند 3 في 1',
+    short: 'ستاند ماج ستاند',
+    slug: 'magstand-3-in-1-wireless-charger',
+    categorySlug: 'accessories',
+    price: 2150,
+    stock: 16,
+    featured: false,
+    description:
+      'ستاند شحن لاسلكي مغناطيسي بيشحن الموبايل والإيربودز والساعة على كابل واحد وبترتيب.',
+  },
+  {
+    name: 'كابل USB-C فليكس 2 متر (قطعتين)',
+    short: 'كابل USB-C فليكس',
+    slug: 'flexbraided-usb-c-cable-2-pack',
+    categorySlug: 'accessories',
+    price: 450,
+    stock: 60,
+    featured: false,
+    description:
+      'كابلين USB-C بطول 2 متر وشحن 100 واط بجدلة نايلون، متجربين على أكتر من 25 ألف ثنية.',
+  },
+
+  // رياضة وعناية (4)
+  {
+    name: 'زمزمية هيدروبيك معزولة 32 أونصة',
+    short: 'زمزمية هيدروبيك',
+    slug: 'hydropeak-insulated-bottle-32oz',
+    categorySlug: 'fitness-lifestyle',
+    price: 850,
+    stock: 48,
+    featured: true,
+    description:
+      'زمزمية ستانلس ستيل بعزل حراري مزدوج بتحفظ المشروب بارد 24 ساعة أو سخن 12 ساعة.',
+  },
+  {
+    name: 'مسدس مساج ثيرمو بالس',
+    short: 'مسدس مساج ثيرمو',
+    slug: 'thermopulse-mini-massage-gun',
+    categorySlug: 'fitness-lifestyle',
+    price: 2450,
+    stock: 15,
+    featured: false,
+    description:
+      'جهاز مساج صغير وهادي لاستشفاء العضلات، بـ4 سرعات و4 رؤوس مختلفة وشنطة سفر.',
+  },
+  {
+    name: 'سجادة يوغا بالانس فلو',
+    short: 'سجادة بالانس فلو',
+    slug: 'balanceflow-cork-rubber-yoga-mat',
+    categorySlug: 'fitness-lifestyle',
+    price: 1350,
+    stock: 20,
+    featured: false,
+    description:
+      'سجادة يوغا 5 مم من مطاط طبيعي وفلين مضاد للبكتيريا، ثبات عالي على الأرض ومريحة للتمرين في البيت.',
+  },
+  {
+    name: 'ماكينة إسبريسو بروجو المحمولة',
+    short: 'ماكينة بروجو',
+    slug: 'brewgo-portable-espresso-maker',
+    categorySlug: 'fitness-lifestyle',
+    price: 2950,
+    stock: 4, // مخزون قليل عن قصد لإظهار تنبيهات المخزون في لوحة الأدمن
+    featured: false,
+    description:
+      'ماكينة إسبريسو سفر بشحن USB-C، بتشتغل بالبن المطحون أو الكبسولات وبتطلع كريما حقيقية في أي مكان.',
   },
 ];
 
@@ -360,19 +385,19 @@ async function main() {
   const admin = await prisma.user.upsert({
     where: { email: 'admin@novamart.com' },
     update: {
-      name: 'NovaMart Admin',
+      name: 'إدارة نوفامارت',
       role: 'ADMIN',
     },
     create: {
-      name: 'NovaMart Admin',
+      name: 'إدارة نوفامارت',
       email: 'admin@novamart.com',
       passwordHash: adminPasswordHash,
       role: 'ADMIN',
-      phone: '+1 555 010 9999',
-      address: '100 Commerce Way, Suite 400',
-      city: 'San Francisco',
-      postalCode: '94105',
-      country: 'United States',
+      phone: '+20 100 555 0199',
+      address: '٢٨ شارع مصطفى النحاس، مدينة نصر',
+      city: 'القاهرة',
+      postalCode: '11765',
+      country: 'مصر',
       cart: { create: {} },
     },
   });
@@ -381,15 +406,15 @@ async function main() {
     where: { email: 'customer@novamart.com' },
     update: {},
     create: {
-      name: 'Alex Morgan',
+      name: 'أحمد محمود',
       email: 'customer@novamart.com',
       passwordHash: customerPasswordHash,
       role: 'CUSTOMER',
-      phone: '+1 555 234 5678',
-      address: '42 University Ave, Apt 3B',
-      city: 'Boston',
-      postalCode: '02115',
-      country: 'United States',
+      phone: '+20 100 234 5678',
+      address: '١٢ شارع التحرير، الدقي، الدور الثالث',
+      city: 'الجيزة',
+      postalCode: '12611',
+      country: 'مصر',
       cart: { create: {} },
     },
   });
@@ -411,8 +436,8 @@ async function main() {
   for (const cat of CATEGORIES) {
     const imageUrl = createSvgImage(`cat-${cat.slug}.svg`, {
       title: cat.name,
-      subtitle: 'Curated Collection',
-      badge: 'CATEGORY',
+      subtitle: 'تشكيلة مختارة',
+      badge: 'قسم',
       ...cat.palette,
     });
 
@@ -439,9 +464,9 @@ async function main() {
     const catMeta = CATEGORIES.find((c) => c.slug === item.categorySlug);
     const category = categoryMap.get(item.categorySlug);
     const imageUrl = createSvgImage(`prod-${item.slug}.svg`, {
-      title: item.name.length > 26 ? `${item.name.slice(0, 24)}…` : item.name,
-      subtitle: `${catMeta.name} • $${item.price.toFixed(2)}`,
-      badge: item.featured ? 'FEATURED' : catMeta.name.toUpperCase(),
+      title: item.short || item.name,
+      subtitle: `${catMeta.name} • ${item.price.toLocaleString('en-US')} ج.م`,
+      badge: item.featured ? 'الأكثر طلبًا' : catMeta.name,
       ...catMeta.palette,
     });
 
@@ -477,22 +502,22 @@ async function main() {
     {
       productSlug: 'aerobook-pro-14-laptop',
       rating: 5,
-      comment: 'Blazingly fast, whisper quiet, and the 2.8K screen makes coding and reading effortless.',
+      comment: 'سريع جدًا وهادي، وشاشة 2.8K مريحة جدًا في القراءة والمذاكرة لساعات.',
     },
     {
       productSlug: 'pulseanc-wireless-headphones',
       rating: 5,
-      comment: 'Noise cancellation blocks out campus library chatter completely. Super comfortable for long sessions.',
+      comment: 'إلغاء الضوضاء بيقطع دوشة المكتبة تمامًا، ومريح جدًا للاستخدام الطويل.',
     },
     {
       productSlug: 'keycraft-k75-mechanical-keyboard',
       rating: 4,
-      comment: 'Great tactile feel and clean wireless setup. Battery lasts weeks with the backlight low.',
+      comment: 'إحساس الكيبورد ممتاز واللاسلكي ثابت، البطارية بتقعد أسابيع مع إضاءة خفيفة.',
     },
     {
       productSlug: 'metropack-22l-tech-backpack',
       rating: 5,
-      comment: 'Fits my 14-inch laptop, tablet, and charger neatly without feeling bulky.',
+      comment: 'شايلة اللابتوب والتابلت والشاحن بترتيب ومن غير ما تبقى تقيلة.',
     },
   ];
 
@@ -536,15 +561,15 @@ async function main() {
         paymentMethod: 'CARD',
         paymentStatus: 'PAID',
         cardLast4: '4242',
-        subtotal: 288.99,
+        subtotal: 8550,
         shippingFee: 0,
-        total: 288.99,
-        shippingName: 'Alex Morgan',
-        shippingPhone: '+1 555 234 5678',
-        shippingAddress: '42 University Ave, Apt 3B',
-        shippingCity: 'Boston',
-        shippingPostalCode: '02115',
-        shippingCountry: 'United States',
+        total: 8550,
+        shippingName: 'أحمد محمود',
+        shippingPhone: '+20 100 234 5678',
+        shippingAddress: '١٢ شارع التحرير، الدقي، الدور الثالث',
+        shippingCity: 'الجيزة',
+        shippingPostalCode: '12611',
+        shippingCountry: 'مصر',
         items: {
           create: [
             {
@@ -577,15 +602,15 @@ async function main() {
         status: 'SHIPPED',
         paymentMethod: 'COD',
         paymentStatus: 'PENDING',
-        subtotal: 1199.0,
+        subtotal: 42999,
         shippingFee: 0,
-        total: 1199.0,
-        shippingName: 'Alex Morgan',
-        shippingPhone: '+1 555 234 5678',
-        shippingAddress: '42 University Ave, Apt 3B',
-        shippingCity: 'Boston',
-        shippingPostalCode: '02115',
-        shippingCountry: 'United States',
+        total: 42999,
+        shippingName: 'أحمد محمود',
+        shippingPhone: '+20 100 234 5678',
+        shippingAddress: '١٢ شارع التحرير، الدقي، الدور الثالث',
+        shippingCity: 'الجيزة',
+        shippingPostalCode: '12611',
+        shippingCountry: 'مصر',
         items: {
           create: [
             {

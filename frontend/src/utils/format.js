@@ -1,7 +1,8 @@
 export function formatCurrency(amount) {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-EG', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'EGP',
+    maximumFractionDigits: 0,
   }).format(Number(amount || 0));
 }
 

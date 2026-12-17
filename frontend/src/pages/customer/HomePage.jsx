@@ -81,7 +81,7 @@ export default function HomePage() {
               <Truck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900">Free Shipping Over $100</p>
+              <p className="text-sm font-semibold text-slate-900">Free Shipping Over EGP 5,000</p>
               <p className="text-xs text-slate-500">Flat $9.99 delivery on smaller orders</p>
             </div>
           </div>

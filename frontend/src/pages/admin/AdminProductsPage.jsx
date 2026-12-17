@@ -298,7 +298,7 @@ export default function AdminProductsPage() {
 
           <div className="grid gap-4 sm:grid-cols-3">
             <Input
-              label="Price ($)"
+              label="Price (EGP)"
               name="price"
               type="number"
               step="0.01"
