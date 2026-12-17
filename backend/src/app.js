@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -53,7 +54,11 @@ if (env.nodeEnv !== 'test') {
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Static uploaded assets (product & category images)
+// Static uploaded assets (product & category images).
+// Demo seed images ship inside the deployment bundle, while runtime uploads go
+// to the writable root (a temp directory on read-only serverless filesystems),
+// so the bundled seed assets are served from their own mount first.
+app.use('/uploads/seed', express.static(path.resolve(__dirname, '../uploads/seed')));
 app.use('/uploads', express.static(uploadsRoot));
 
 // Health check
